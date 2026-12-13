@@ -1,7 +1,7 @@
 # operator-site
 
 Landing page for Operator, missed-call text-back for home-services businesses
-(HVAC, plumbing, electrical, roofing and similar), starting in Austin, Texas.
+(HVAC, plumbing, electrical, roofing and similar) across Texas.
 
 It's a single static page: plain HTML and CSS with a small amount of vanilla
 JavaScript. There is no framework, no dependencies and no build step.
