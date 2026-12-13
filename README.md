@@ -29,25 +29,20 @@ python3 -m http.server 8080
 Then open <http://localhost:8080>. You can also open `index.html` directly in
 a browser, although `404.html` only renders correctly when served.
 
-## Set the Formspree form ID
+## Formspree form ID
 
-The sign-up form posts to [Formspree](https://formspree.io). The form ID is a
-placeholder until you create the form:
+The sign-up form posts to [Formspree](https://formspree.io) form `mwlboqzb`.
+Formspree emails new submissions to the address on the account that owns the
+form. The ID is set in one place, the form's `action` attribute in
+`index.html`:
 
-1. Create a free Formspree account and a new form. Formspree emails new
-   submissions to the address on your account.
-2. Copy the form ID, the part after `/f/` in the form's endpoint
-   (`https://formspree.io/f/<id>`).
-3. In `index.html`, find the single placeholder `FORMSPREE_ID` in the form's
-   `action` attribute and replace it with your ID:
+```html
+<form id="pilot-form" ... action="https://formspree.io/f/mwlboqzb" method="POST">
+```
 
-   ```html
-   <form id="pilot-form" ... action="https://formspree.io/f/FORMSPREE_ID" method="POST">
-   ```
-
-4. Commit and push. Cloudflare Pages redeploys automatically.
-
-Until the ID is set, submitting the form shows an error message.
+To switch to a different Formspree form, replace `mwlboqzb` with the new
+form's ID (the part after `/f/` in its endpoint), then commit and push.
+Cloudflare Pages redeploys automatically.
 
 The form sends `name`, `business`, `trade`, `email`, `phone` (optional) and
 `message` (optional), plus a `_subject` line for the notification email. The
